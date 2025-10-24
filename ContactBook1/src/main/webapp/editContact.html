@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Edit Contact</title>
+</head>
+<body>
+	<h1>Edit Contact</h1>
+    <form action="updateContact" method="post">
+        <input type="hidden" id="id" name="id">
+        Name: <input type="text" id="name" name="name"><br><br>
+        Email: <input type="email" id="email" name="email"><br><br>
+        Phone: <input type="text" id="phone" name="phone"><br><br>
+        <input type="submit" value="Update">
+    </form>
+    <br><a href="viewContacts">Back to Contacts</a>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        document.getElementById("id").value = params.get("id");
+        document.getElementById("name").value = params.get("name");
+        document.getElementById("email").value = params.get("email");
+        document.getElementById("phone").value = params.get("phone");
+    </script>
+</body>
+</html>
